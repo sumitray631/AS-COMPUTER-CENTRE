@@ -240,3 +240,18 @@ img { max-width: 100%; height: auto; }
 /* Utility */
 .loading-text { text-align: center; color: var(--gray); grid-column: 1 / -1; }
 .values-list { padding-left: 20px; }
+@media (max-width: 768px) {
+    .site-nav {
+        display: none;
+    }
+
+    .site-nav.active {
+        display: block !important;
+    }
+
+    .site-nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+}
