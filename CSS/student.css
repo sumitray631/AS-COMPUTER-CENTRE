@@ -1,0 +1,63 @@
+/* =============================================
+   AS Computer Centre - Student Styles
+   ============================================= */
+
+.dashboard-body { background: #f1f5f9; }
+.dashboard-header {
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.dashboard-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dashboard-user { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.dashboard-main { padding: 32px 0 60px; }
+.dashboard-title { font-size: 1.6rem; margin-bottom: 24px; }
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+.dash-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+.dash-card h3 { margin-bottom: 16px; color: var(--primary); font-size: 1.05rem; }
+.profile-list { list-style: none; }
+.profile-list li { padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 0.93rem; }
+.profile-list li:last-child { border-bottom: none; }
+.quick-links { list-style: none; }
+.quick-links li { margin-bottom: 10px; }
+.quick-links a { font-weight: 500; }
+.status-badge {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.status-badge.pending { background: #fef3c7; color: #92400e; }
+.status-badge.approved { background: #d1fae5; color: #065f46; }
+.status-badge.rejected { background: #fee2e2; color: #991b1b; }
+.auth-guard {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 20px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
