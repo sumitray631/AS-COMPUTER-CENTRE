@@ -1,5 +1,5 @@
 /* =============================================
-   AS Computer Centre - Main Stylesheet
+   AS Computer Centre - Main Stylesheet (FIXED)
    ============================================= */
 
 :root {
@@ -19,6 +19,8 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--font);
@@ -40,7 +42,9 @@ img { max-width: 100%; height: auto; }
 
 .hidden { display: none !important; }
 
-/* Header */
+/* =============================================
+   HEADER
+   ============================================= */
 .site-header {
   background: var(--white);
   box-shadow: var(--shadow);
@@ -48,13 +52,16 @@ img { max-width: 100%; height: auto; }
   top: 0;
   z-index: 1000;
 }
+
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 70px;
-  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
 }
+
 .brand {
   display: flex;
   align-items: center;
@@ -62,18 +69,30 @@ img { max-width: 100%; height: auto; }
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--primary);
+  flex-shrink: 0;
 }
 .brand:hover { text-decoration: none; }
 .logo { height: 42px; width: auto; }
 
+/* Hamburger button - hidden on desktop */
 .nav-toggle {
   display: none;
-  background: none;
+  background: transparent;
   border: none;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
+  line-height: 1;
   cursor: pointer;
   color: var(--dark);
+  padding: 6px 10px;
+  border-radius: 6px;
+  z-index: 1100;
+  position: relative;
+  user-select: none;
 }
+.nav-toggle:hover { background: var(--light); }
+.nav-toggle:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Desktop navigation */
 .site-nav ul {
   list-style: none;
   display: flex;
@@ -96,11 +115,13 @@ img { max-width: 100%; height: auto; }
   padding: 8px 16px;
   font-weight: 500;
 }
-.site-nav .btn-nav:hover { background: var(--primary-dark); }
+.site-nav .btn-nav:hover { background: var(--primary-dark); color: var(--white); }
 .site-nav .btn-nav.admin { background: var(--dark); }
 .site-nav .btn-nav.admin:hover { background: #111827; }
 
-/* Buttons */
+/* =============================================
+   BUTTONS
+   ============================================= */
 .btn {
   display: inline-block;
   padding: 10px 22px;
@@ -120,7 +141,9 @@ img { max-width: 100%; height: auto; }
 .btn-block { display: block; width: 100%; }
 .btn-sm { padding: 6px 14px; font-size: 0.875rem; }
 
-/* Hero */
+/* =============================================
+   HERO
+   ============================================= */
 .hero { background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%); padding: 60px 0; }
 .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
 .hero-text h1 { font-size: 2.2rem; color: var(--dark); margin-bottom: 16px; }
@@ -240,21 +263,3 @@ img { max-width: 100%; height: auto; }
 /* Utility */
 .loading-text { text-align: center; color: var(--gray); grid-column: 1 / -1; }
 .values-list { padding-left: 20px; }
-@media (max-width: 768px) {
-  .nav-toggle { display: block; }
-  .site-nav {
-    display: none;
-    width: 100%;
-    background: var(--white);
-    padding: 10px 0;
-  }
-  .site-nav.open { display: block; }
-  .site-nav ul {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  .site-nav a { display: block; padding: 10px 16px; border-radius: 0; }
-  .header-inner { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  .brand { flex: 1; }
-}
