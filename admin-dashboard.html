@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Dashboard - AS Computer Centre.">
+  <title>Admin Dashboard | AS Computer Centre</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="dashboard-body">
+  <header class="dashboard-header admin-dashboard-header">
+    <div class="container dashboard-header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Logo" class="logo" onerror="this.style.display='none'">
+        <span class="brand-text">AS Computer Centre — Admin</span>
+      </a>
+      <div class="dashboard-user">
+        <span id="adminName">Admin</span>
+        <button class="btn btn-sm btn-outline" id="adminLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="container">
+      <div id="adminGuardMessage" class="auth-guard hidden">
+        <p>Admin access required. <a href="admin-login.html">Go to Admin Login</a></p>
+      </div>
+
+      <div id="adminContent" class="hidden">
+        <h1 class="dashboard-title">Admin Dashboard</h1>
+
+        <div class="admin-stats">
+          <div class="stat-card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Pending Approvals</h3>
+            <p id="pendingApprovals">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Courses</h3>
+            <p id="totalCourses">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Messages</h3>
+            <p id="totalMessages">0</p>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="tab-btn active" data-tab="students">Students</button>
+          <button class="tab-btn" data-tab="courses">Courses</button>
+          <button class="tab-btn" data-tab="messages">Messages</button>
+          <button class="tab-btn" data-tab="settings">Settings</button>
+        </div>
+
+        <div id="tab-students" class="tab-panel active">
+          <h2>Student Registrations</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Course</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr><td colspan="6">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-courses" class="tab-panel">
+          <h2>Manage Courses</h2>
+          <form id="courseForm" class="inline-form">
+            <input type="text" id="courseTitle" placeholder="Course title" required>
+            <input type="text" id="courseDuration" placeholder="Duration (e.g. 3 months)" required>
+            <input type="text" id="courseFee" placeholder="Fee (e.g. ₹3000)" required>
+            <textarea id="courseDescription" placeholder="Description" rows="2" required></textarea>
+            <button type="submit" class="btn btn-primary btn-sm">Add Course</button>
+          </form>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Title</th><th>Duration</th><th>Fee</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="coursesTableBody">
+                <tr><td colspan="4">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-messages" class="tab-panel">
+          <h2>Contact Messages</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr>
+              </thead>
+              <tbody id="messagesTableBody">
+                <tr><td colspan="4">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-settings" class="tab-panel">
+          <h2>Website Settings</h2>
+          <form id="settingsForm" class="form-card">
+            <div class="form-group">
+              <label for="settingPhone">Contact Phone</label>
+              <input type="text" id="settingPhone" placeholder="+91...">
+            </div>
+            <div class="form-group">
+              <label for="settingEmail">Contact Email</label>
+              <input type="email" id="settingEmail" placeholder="info@example.com">
+            </div>
+            <div class="form-group">
+              <label for="settingAddress">Address</label>
+              <textarea id="settingAddress" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <p class="form-status" id="settingsStatus"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

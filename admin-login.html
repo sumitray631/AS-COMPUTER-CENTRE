@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin login for AS Computer Centre.">
+  <title>Admin Login | AS Computer Centre</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-login-body">
+  <div class="admin-login-wrap">
+    <div class="admin-login-card">
+      <h1>Admin Login</h1>
+      <p class="admin-sub">AS Computer Centre Control Panel</p>
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label for="adminEmail">Email</label>
+          <input type="email" id="adminEmail" placeholder="admin@example.com" required>
+          <span class="error-msg" id="adminEmailError"></span>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+          <span class="error-msg" id="adminPasswordError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="adminLoginBtn">Login as Admin</button>
+        <p class="form-status" id="adminLoginStatus"></p>
+      </form>
+      <p class="admin-footnote"><a href="index.html">&larr; Back to website</a></p>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
