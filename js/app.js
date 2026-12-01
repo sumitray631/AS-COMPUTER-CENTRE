@@ -6,9 +6,12 @@
   // Mobile navigation toggle
   var toggle = document.getElementById("navToggle");
   var nav = document.getElementById("siteNav");
+
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      nav.classList.toggle("active");
+    toggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      // Toggle the "open" class (which matches your CSS)
+      nav.classList.toggle("open");
     });
   }
 
@@ -21,3 +24,17 @@
       if (href === path) {
         a.classList.add("active");
       }
+    });
+  } catch (e) { /* ignore */ }
+
+  // Load site settings for footer/contact displays (if present)
+  if (window.ASData && document.getElementById("contactPhoneDisplay")) {
+    window.ASData.getSettings().then(function (settings) {
+      if (!settings) return;
+      var phoneEl = document.getElementById("contactPhoneDisplay");
+      var emailEl = document.getElementById("contactEmailDisplay");
+      if (phoneEl && settings.phone) phoneEl.textContent = settings.phone;
+      if (emailEl && settings.email) emailEl.textContent = settings.email;
+    }).catch(function () {});
+  }
+})();
