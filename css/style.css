@@ -241,17 +241,20 @@ img { max-width: 100%; height: auto; }
 .loading-text { text-align: center; color: var(--gray); grid-column: 1 / -1; }
 .values-list { padding-left: 20px; }
 @media (max-width: 768px) {
-    .site-nav {
-        display: none;
-    }
-
-    .site-nav.active {
-        display: block !important;
-    }
-
-    .site-nav ul {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-    }
+  .nav-toggle { display: block; }
+  .site-nav {
+    display: none;
+    width: 100%;
+    background: var(--white);
+    padding: 10px 0;
+  }
+  .site-nav.open { display: block; }
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .site-nav a { display: block; padding: 10px 16px; border-radius: 0; }
+  .header-inner { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .brand { flex: 1; }
 }
