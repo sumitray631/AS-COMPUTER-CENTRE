@@ -8,7 +8,7 @@
   var nav = document.getElementById("siteNav");
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
-      nav.classList.toggle("open");
+      nav.classList.toggle("active");
     });
   }
 
